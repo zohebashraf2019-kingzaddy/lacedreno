@@ -7,9 +7,10 @@ const panels = [
   { id: "left", pos: "object-[50%_40%]" },
   { id: "center", pos: "object-[50%_45%]" },
   { id: "right", pos: "object-[60%_45%]" },
+  { id: "fade", pos: "object-[52%_45%]" },
 ];
 
-/** Three vertical clips side by side, like the row of mirrors in the shop. Phones load one. */
+/** Four vertical clips side by side, like the row of mirrors in the shop. Phones load one. */
 export function HeroVideos() {
   const [mode, setMode] = useState<"still" | "phone" | "wide">("still");
   const [playing, setPlaying] = useState(true);
@@ -54,7 +55,7 @@ export function HeroVideos() {
 
   return (
     <>
-      <div ref={box} aria-hidden="true" className="grain absolute inset-0 grid md:grid-cols-3 md:gap-1.5">
+      <div ref={box} aria-hidden="true" className="grain absolute inset-0 grid md:grid-cols-4 md:gap-1.5">
         {panels.map((p) => (
           <div key={p.id} className={`relative overflow-hidden bg-charcoal ${p.id === "center" ? "" : "max-md:hidden"}`}>
             <Image
@@ -62,7 +63,7 @@ export function HeroVideos() {
               alt=""
               fill
               priority={p.id === "center"}
-              sizes="(min-width: 768px) 34vw, 100vw"
+              sizes="(min-width: 768px) 25vw, 100vw"
               className={`object-cover ${p.pos}`}
             />
             {mode === "wide" && clip(p.id, p.pos)}
