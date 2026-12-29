@@ -3,15 +3,11 @@ import Image from "next/image";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const panels = [
-  { id: "left", pos: "object-[50%_40%]" },
-  { id: "center", pos: "object-[50%_45%]" },
-  { id: "right", pos: "object-[60%_45%]" },
-];
+const framing = "object-[42%_50%] md:object-[50%_35%]";
 
-/** Three vertical clips side by side, like the row of mirrors in the shop. Phones load one. */
+/** One full-width clip behind the headline: clippers blending a skin fade. */
 export function HeroVideos() {
-  const [mode, setMode] = useState<"still" | "phone" | "wide">("still");
+  const [mode, setMode] = useState<"still" | "video">("still");
   const [playing, setPlaying] = useState(true);
   const box = useRef<HTMLDivElement>(null);
 
@@ -19,57 +15,34 @@ export function HeroVideos() {
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
     if (calm || saver) return;
-    const wide = matchMedia("(min-width: 768px)");
-    const apply = () => setMode(wide.matches ? "wide" : "phone");
-    const start = () => {
-      apply();
-      wide.addEventListener("change", apply);
-    };
-    // Let the headline and stills paint first.
+    const start = () => setMode("video");
+    // Let the headline and still paint first.
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
-    return () => {
-      window.removeEventListener("load", start);
-      wide.removeEventListener("change", apply);
-    };
+    return () => window.removeEventListener("load", start);
   }, []);
 
   useEffect(() => {
     box.current?.querySelectorAll("video").forEach((v) => (playing ? v.play().catch(() => {}) : v.pause()));
   }, [playing, mode]);
 
-  const clip = (id: string, pos: string) => (
-    <video
-      key={id}
-      className={`absolute inset-0 size-full object-cover ${pos}`}
-      src={`/video/hero-${id}.mp4`}
-      poster={`/images/shop/hero-${id}.jpg`}
-      autoPlay
-      muted
-      loop
-      playsInline
-      tabIndex={-1}
-    />
-  );
-
   return (
     <>
-      <div ref={box} aria-hidden="true" className="grain absolute inset-0 grid md:grid-cols-3 md:gap-1.5">
-        {panels.map((p) => (
-          <div key={p.id} className={`relative overflow-hidden bg-charcoal ${p.id === "center" ? "" : "max-md:hidden"}`}>
-            <Image
-              src={`/images/shop/hero-${p.id}.jpg`}
-              alt=""
-              fill
-              priority={p.id === "center"}
-              sizes="(min-width: 768px) 34vw, 100vw"
-              className={`object-cover ${p.pos}`}
-            />
-            {mode === "wide" && clip(p.id, p.pos)}
-            {mode === "phone" && p.id === "center" && clip("mobile", "object-[50%_40%]")}
-          </div>
-        ))}
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(10_10_10/.72),rgb(10_10_10/.12)_22%,rgb(10_10_10/.28)_55%,rgb(10_10_10/.96)_92%)]" />
+      <div ref={box} aria-hidden="true" className="grain absolute inset-0 overflow-hidden bg-charcoal">
+        <Image src="/images/shop/hero-clipper-fade.jpg" alt="" fill priority sizes="100vw" className={`object-cover ${framing}`} />
+        {mode === "video" && (
+          <video
+            className={`absolute inset-0 size-full object-cover ${framing}`}
+            src="/video/hero-clipper-fade.mp4"
+            poster="/images/shop/hero-clipper-fade.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            tabIndex={-1}
+          />
+        )}
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(10_10_10/.72),rgb(10_10_10/.38)_22%,rgb(10_10_10/.45)_55%,rgb(10_10_10/.96)_92%)]" />
       </div>
       {mode !== "still" && (
         <button
