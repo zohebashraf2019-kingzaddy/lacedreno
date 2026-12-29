@@ -3,7 +3,7 @@ import { barbers } from "@/lib/site";
 import { siteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/contact", ...barbers.map((b) => `/barbers/${b.slug}`), "/privacy", "/terms"].map((p) => ({
+  return ["", "/gallery", "/contact", ...barbers.map((b) => `/barbers/${b.slug}`), "/privacy", "/terms"].map((p) => ({
     url: `${siteUrl}${p || "/"}`,
   }));
 }

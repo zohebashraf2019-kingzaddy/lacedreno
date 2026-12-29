@@ -37,7 +37,7 @@ Nearly everything is in **`lib/site.ts`**: phone, links, barbers, prices, hours,
 - **Barber bio, Instagram or work photos:** set `bio`, `instagram` or `work` on that barber.
 - **New barber:** copy an entry in `barbers`. The profile page, price menu and sitemap update themselves. The booking slug is the part after `/barber/` in their SQUIRE link.
 - **Hours:** fill `hours`. The "times vary" note is then replaced.
-- **Gallery:** add the image to `public/images/gallery/` and an entry in `gallery` with its real width and height.
+- **Gallery:** add the image to `public/images/gallery/` and an entry in `gallery` with its real width and height. Newest goes first: the homepage shows the first video and first six photos, and `/gallery` shows everything.
 - **Google rating:** edit `rating`. It is not live.
 
 ## Where things are

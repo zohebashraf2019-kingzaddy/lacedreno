@@ -254,7 +254,13 @@ export type GalleryItem = {
   video?: string;
 };
 
+/** Newest first. The homepage shows the first video and the first six photos; /gallery shows everything. */
 export const gallery: GalleryItem[] = [
+  { src: "/images/gallery/reel-clipper-fade.jpg", width: 1280, height: 720, alt: "Barber blending a skin fade with clippers", tags: ["Fades + lineups", "In the shop"], video: "/video/reel-clipper-fade.mp4" },
+  { src: "/images/gallery/waves-gold-clipper.jpg", width: 1165, height: 1264, alt: "Waves with a square lineup, gold clippers finishing the fade", tags: ["Fades + lineups", "Beards"] },
+  { src: "/images/gallery/lineup-part-design.jpg", width: 1290, height: 1270, alt: "Sharp corner lineup with a shaved part and a skin fade", tags: ["Fades + lineups", "Designs"] },
+  { src: "/images/gallery/waves-taper-bw.jpg", width: 1290, height: 1278, alt: "Black and white close-up of waves, a crisp lineup and a taper", tags: ["Fades + lineups"] },
+  { src: "/images/gallery/skin-fade-closeup.jpg", width: 1290, height: 1329, alt: "Close-up of a smooth skin fade above the ear", tags: ["Fades + lineups"] },
   { src: "/images/gallery/hair-design.jpg", width: 858, height: 1156, alt: "Barber carving a curved line design with clippers", tags: ["Designs"] },
   { src: "/images/gallery/reel-fade.jpg", width: 720, height: 1280, alt: "Finished low taper with a crisp lineup, seen from the side", tags: ["Fades + lineups"], video: "/video/reel-fade.mp4" },
   { src: "/images/gallery/locs-fade.jpg", width: 834, height: 1104, alt: "Client with clipped-up locs and a sharp temple lineup", tags: ["Fades + lineups", "Braids + twists"] },
@@ -267,6 +273,11 @@ export const gallery: GalleryItem[] = [
   { src: "/images/gallery/twist-fade.jpg", width: 720, height: 1280, alt: "Short twists over a tight fade", tags: ["Braids + twists", "Fades + lineups"] },
   { src: "/images/gallery/taper-mustache.jpg", width: 720, height: 1280, alt: "Swept-back taper on a client with a mustache", tags: ["Fades + lineups"] },
   { src: "/images/shop/chairs-right.jpg", width: 881, height: 1033, alt: "Row of chrome barber chairs and mirrors inside LACED", tags: ["In the shop"] },
+];
+
+export const galleryPreview: GalleryItem[] = [
+  ...gallery.filter((g) => g.video).slice(0, 1),
+  ...gallery.filter((g) => !g.video).slice(0, 6),
 ];
 
 /* ---------------------------------- Reviews ---------------------------------- */

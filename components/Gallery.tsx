@@ -3,15 +3,49 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { gallery, galleryFilters, type GalleryFilter } from "@/lib/site";
+import { gallery, galleryFilters, galleryPreview, type GalleryFilter, type GalleryItem } from "@/lib/site";
 
-export function Gallery() {
+/** Plays silently while on screen. Falls back to the still when motion is reduced. */
+function LoopTile({ item }: { item: GalleryItem }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const calm = useReducedMotion();
+  useEffect(() => {
+    const v = video.current;
+    if (!v || calm) return;
+    const seen = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.25 });
+    seen.observe(v);
+    return () => {
+      seen.disconnect();
+      v.pause();
+    };
+  }, [calm]);
+  return (
+    <video
+      ref={video}
+      src={item.video}
+      poster={item.src}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden="true"
+      tabIndex={-1}
+      className="absolute inset-0 size-full object-cover"
+    />
+  );
+}
+
+/** `preview` is the short homepage version: newest video and photos, no filters. */
+export function Gallery({ preview = false }: { preview?: boolean }) {
   const [filter, setFilter] = useState<GalleryFilter>("All");
   const [index, setIndex] = useState<number | null>(null);
   const [dir, setDir] = useState(1);
   const dialog = useRef<HTMLDialogElement>(null);
   const calm = useReducedMotion();
-  const items = filter === "All" ? gallery : gallery.filter((g) => g.tags.includes(filter));
+  const items = preview ? galleryPreview : filter === "All" ? gallery : gallery.filter((g) => g.tags.includes(filter));
   const open = index !== null;
   const current = open ? items[index] : null;
 
@@ -32,48 +66,77 @@ export function Gallery() {
 
   return (
     <>
-      <div role="group" aria-label="Filter the gallery" className="no-bar -mx-5 mt-10 flex gap-2 overflow-x-auto px-5 py-1">
-        {galleryFilters.map((f) => (
-          <button
-            key={f}
-            type="button"
-            aria-pressed={f === filter}
-            onClick={() => setFilter(f)}
-            className={`min-h-11 shrink-0 border px-4 text-[0.95rem] font-semibold transition-colors ${
-              f === filter ? "border-sage bg-sage text-jet" : "border-off/35 hover:border-off"
-            }`}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
+      {preview ? (
+        <ul className="mt-12 grid grid-cols-2 gap-2.5 md:grid-cols-5 md:gap-4">
+          {items.map((g, i) => (
+            <li key={g.src} className={g.video ? "col-span-2 md:row-span-2" : ""}>
+              <button
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`${g.video ? "Play video" : "View photo"}: ${g.alt}`}
+                className={`group relative block w-full overflow-hidden bg-jet ${g.video ? "aspect-video md:aspect-auto md:h-full" : "aspect-square"}`}
+              >
+                {g.video ? (
+                  <LoopTile item={g} />
+                ) : (
+                  <Image
+                    src={g.src}
+                    alt={g.alt}
+                    fill
+                    sizes="(min-width: 768px) 20vw, 50vw"
+                    className="object-cover transition-transform duration-700 ease-lace group-hover:scale-[1.04]"
+                  />
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <>
+          <div role="group" aria-label="Filter the gallery" className="no-bar -mx-5 mt-10 flex gap-2 overflow-x-auto px-5 py-1">
+            {galleryFilters.map((f) => (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={f === filter}
+                onClick={() => setFilter(f)}
+                className={`min-h-11 shrink-0 border px-4 text-[0.95rem] font-semibold transition-colors ${
+                  f === filter ? "border-sage bg-sage text-jet" : "border-off/35 hover:border-off"
+                }`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
 
-      <ul className="mt-8 columns-2 gap-2.5 md:columns-3 md:gap-4 xl:columns-4">
-        {items.map((g, i) => (
-          <li key={g.src} className="mb-2.5 break-inside-avoid md:mb-4">
-            <button
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`${g.video ? "Play video" : "View photo"}: ${g.alt}`}
-              className="group relative block w-full overflow-hidden bg-jet"
-            >
-              <Image
-                src={g.src}
-                alt={g.alt}
-                width={g.width}
-                height={g.height}
-                sizes="(min-width: 1280px) 320px, (min-width: 768px) 33vw, 50vw"
-                className="unmask h-auto w-full transition-transform duration-700 ease-lace group-hover:scale-[1.04]"
-              />
-              {g.video && (
-                <span className="absolute bottom-3 left-3 grid size-12 place-items-center rounded-full bg-sage text-jet">
-                  <Play size={20} fill="currentColor" aria-hidden />
-                </span>
-              )}
-            </button>
-          </li>
-        ))}
-      </ul>
+          <ul className="mt-8 columns-2 gap-2.5 md:columns-3 md:gap-4 xl:columns-4">
+            {items.map((g, i) => (
+              <li key={g.src} className="mb-2.5 break-inside-avoid md:mb-4">
+                <button
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-label={`${g.video ? "Play video" : "View photo"}: ${g.alt}`}
+                  className="group relative block w-full overflow-hidden bg-jet"
+                >
+                  <Image
+                    src={g.src}
+                    alt={g.alt}
+                    width={g.width}
+                    height={g.height}
+                    sizes="(min-width: 1280px) 320px, (min-width: 768px) 33vw, 50vw"
+                    className="unmask h-auto w-full transition-transform duration-700 ease-lace group-hover:scale-[1.04]"
+                  />
+                  {g.video && (
+                    <span className="absolute bottom-3 left-3 grid size-12 place-items-center rounded-full bg-sage text-jet">
+                      <Play size={20} fill="currentColor" aria-hidden />
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       <dialog
         ref={dialog}

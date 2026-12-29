@@ -156,7 +156,10 @@ export default function Home() {
               <InstagramIcon /> Follow {site.links.instagramHandle}
             </a>
           </div>
-          <Gallery />
+          <Gallery preview />
+          <div className="mt-10 text-center">
+            <Link href="/gallery" className="btn btn-sage">Click here to see more</Link>
+          </div>
         </div>
       </section>
 
