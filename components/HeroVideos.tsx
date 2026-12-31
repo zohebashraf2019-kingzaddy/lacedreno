@@ -5,12 +5,14 @@ import { useEffect, useRef, useState } from "react";
 
 const panels = [
   { id: "left", pos: "object-[50%_40%]" },
+  { id: "beard", pos: "object-[18%_45%]" },
   { id: "center", pos: "object-[50%_45%]" },
+  { id: "chair", pos: "object-[50%_45%]" },
   { id: "right", pos: "object-[60%_45%]" },
   { id: "fade", pos: "object-[52%_45%]" },
 ];
 
-/** Four vertical clips side by side, like the row of mirrors in the shop. Phones load one. */
+/** Six vertical clips side by side, like the row of mirrors in the shop. Tablets get two rows of three, phones load one. */
 export function HeroVideos() {
   const [mode, setMode] = useState<"still" | "phone" | "wide">("still");
   const [playing, setPlaying] = useState(true);
@@ -55,7 +57,7 @@ export function HeroVideos() {
 
   return (
     <>
-      <div ref={box} aria-hidden="true" className="grain absolute inset-0 grid md:grid-cols-4 md:gap-1.5">
+      <div ref={box} aria-hidden="true" className="grain absolute inset-0 grid md:grid-cols-3 md:grid-rows-2 md:gap-1.5 lg:grid-cols-6 lg:grid-rows-1">
         {panels.map((p) => (
           <div key={p.id} className={`relative overflow-hidden bg-charcoal ${p.id === "center" ? "" : "max-md:hidden"}`}>
             <Image
@@ -63,11 +65,11 @@ export function HeroVideos() {
               alt=""
               fill
               priority={p.id === "center"}
-              sizes="(min-width: 768px) 25vw, 100vw"
+              sizes="(min-width: 1024px) 17vw, (min-width: 768px) 34vw, 100vw"
               className={`object-cover ${p.pos}`}
             />
             {mode === "wide" && clip(p.id, p.pos)}
-            {mode === "phone" && p.id === "center" && clip("mobile", "object-[50%_40%]")}
+            {mode === "phone" && p.id === "center" && clip("phone", "object-[50%_40%]")}
           </div>
         ))}
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(10_10_10/.72),rgb(10_10_10/.12)_22%,rgb(10_10_10/.28)_55%,rgb(10_10_10/.96)_92%)]" />
