@@ -1,7 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = pageMeta("Terms of Use | LACED Reno", "The terms for using the LACED website.", "/terms");
+export const metadata = pageMeta("Terms of Use | LACED Reno", "The terms for using the LACED website: how prices, appointments, photos and links to SQUIRE and other sites work.", "/terms");
 
 export default function Terms() {
   return (

@@ -1,7 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = pageMeta("Privacy Policy | LACED Reno", "How LACED handles the details you share through this website.", "/privacy");
+export const metadata = pageMeta("Privacy Policy | LACED Reno", "How LACED, a barbershop in Reno, Nevada, handles the details you share through this website, its contact form and booking links.", "/privacy");
 
 export default function Privacy() {
   return (
@@ -10,7 +10,7 @@ export default function Privacy() {
         <h1 className="text-[clamp(3.5rem,9vw,7rem)]">Privacy policy</h1>
         <p className="!mt-8">This page explains what {site.legalName} collects through this website and why.</p>
         <h2>What you send us</h2>
-        <p>The contact form asks for your name, email address, message and, if you choose, a phone number. We use them only to answer you. The form is delivered to the shop by email through our email provider, and this website keeps no copy.</p>
+        <p>The contact form asks for your name, email address, message and, if you choose, a phone number. We use them only to answer you. The form is delivered to the shop by email through Google Gmail, and this website keeps no copy.</p>
         <h2>Booking</h2>
         <p>Booking buttons take you to SQUIRE, a separate company. Details you enter there, including payment, are covered by SQUIRE&apos;s own privacy policy.</p>
         <h2>Maps, video and other services</h2>

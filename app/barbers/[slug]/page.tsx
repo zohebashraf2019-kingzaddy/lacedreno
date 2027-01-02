@@ -6,7 +6,8 @@ import { BookLink } from "@/components/BookLink";
 import { InstagramIcon } from "@/components/Icons";
 import { Portrait } from "@/components/Portrait";
 import { barbers, categories, lowestPrice, pricesCheckedOn, priceLabel, site } from "@/lib/site";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { barberJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -36,6 +37,8 @@ export default async function BarberPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={barberJsonLd(b)} />
+      <JsonLd data={breadcrumbJsonLd(b.name, `/barbers/${b.slug}`)} />
       <section className="pb-20 pt-32 lg:pt-40">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           <div className="ring-on mx-auto w-full max-w-md lg:max-w-none">

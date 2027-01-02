@@ -11,13 +11,18 @@ import { Portrait } from "@/components/Portrait";
 import { Reviews } from "@/components/Reviews";
 import { ServiceMenu } from "@/components/ServiceMenu";
 import { ContactBlock, VisitDetails } from "@/components/Visit";
+import { JsonLd } from "@/components/JsonLd";
+import { faqJsonLd, homeTitle, pageMeta } from "@/lib/seo";
 import { barbers, faqs, lowestPrice, pricesCheckedOn, site } from "@/lib/site";
+
+export const metadata = pageMeta(homeTitle, site.description, "/");
 
 const marquee = ["Precision cuts", "Clean fades", "Reno Nevada", "Est. 2024", "Get laced"];
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqJsonLd} />
       {/* Hero */}
       <section className="relative flex min-h-svh flex-col justify-end overflow-hidden pb-24 pt-28 lg:pb-9">
         <HeroVideos />

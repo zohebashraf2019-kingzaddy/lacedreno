@@ -1,7 +1,8 @@
 import { BookLink } from "@/components/BookLink";
 import { Gallery } from "@/components/Gallery";
 import { InstagramIcon } from "@/components/Icons";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta(
@@ -13,6 +14,7 @@ export const metadata = pageMeta(
 export default function GalleryPage() {
   return (
     <section className="bg-charcoal pb-24 pt-36 lg:pt-44">
+      <JsonLd data={breadcrumbJsonLd("Gallery", "/gallery")} />
       <div className="wrap">
         <p className="label">The work speaks</p>
         <h1 className="title mt-5">The full gallery.</h1>

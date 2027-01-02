@@ -1,7 +1,8 @@
 import { BookLink } from "@/components/BookLink";
 import { InstagramIcon } from "@/components/Icons";
 import { ContactBlock, VisitDetails } from "@/components/Visit";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta(
@@ -13,6 +14,7 @@ export const metadata = pageMeta(
 export default function Contact() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd("Contact", "/contact")} />
       <section className="pb-16 pt-36 lg:pt-44">
         <div className="wrap">
           <h1 className="text-[clamp(4.25rem,14vw,13rem)]">Let&apos;s get in touch.</h1>

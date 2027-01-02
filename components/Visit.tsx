@@ -1,3 +1,4 @@
+import { mailConfigured } from "@/lib/mail";
 import { site } from "@/lib/site";
 import { ContactForm } from "./ContactForm";
 
@@ -34,6 +35,5 @@ export function VisitDetails() {
 }
 
 export function ContactBlock() {
-  const configured = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL);
-  return <ContactForm configured={configured} />;
+  return <ContactForm configured={mailConfigured} />;
 }

@@ -20,14 +20,21 @@ Needs Node 20.9 or newer.
 
 | Variable | What it does |
 | --- | --- |
-| `RESEND_API_KEY` | Key from resend.com that sends contact form messages |
-| `CONTACT_TO_EMAIL` | Inbox that receives them. Separate several with commas |
-| `CONTACT_FROM_EMAIL` | Sender on a domain verified in Resend. The default sender only delivers to your own Resend account email |
+| `GMAIL_USER` | Gmail address that sends contact form messages |
+| `GMAIL_APP_PASSWORD` | App password for that account (see below). Mark it **Sensitive** in Vercel |
+| `CONTACT_TO_EMAIL` | Optional. Inbox that receives messages, several separated by commas. Defaults to `GMAIL_USER` |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.lacedreno.com` at launch |
+| `GOOGLE_SITE_VERIFICATION` | Optional. Code from the "HTML tag" method in Google Search Console |
+
+**Gmail app password:** turn on 2-Step Verification for the Gmail account, then create a password at https://myaccount.google.com/apppasswords. The normal Gmail password does not work. Changing the Google password cancels app passwords, so make a new one afterwards. For local testing, put the variables in `.env.local`, which git ignores.
+
+Variables are read when the site is built, so redeploy after changing any of them.
 
 Until the first two are set, the form says it is a demonstration and never shows a false "sent" message.
 
 **Search engines:** the site asks Google not to index it until `NEXT_PUBLIC_SITE_URL` is on `lacedreno.com`, so the demo can't compete with the shop's current site.
+
+**Security headers** are in `next.config.ts`. Its content security policy only allows this site, the Google map and the YouTube player, so a new embed, analytics script or outside image must be added there or browsers will block it.
 
 ## Update content
 
@@ -47,6 +54,8 @@ app/                pages, contact API, sitemap, robots, fonts
 components/         header, hero, service menu, gallery, form, footer
 lib/site.ts         all business content
 lib/contact.ts      form rules shared by browser and server
+lib/mail.ts         sends contact messages through Gmail
+lib/seo.ts          page metadata and structured data
 public/images/      brand, barbers, gallery, shop
 public/video/       hero loops and reels
 ```
